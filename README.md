@@ -1,6 +1,6 @@
 ## Welcome To 1831E's Cafe! - This time serving: Coke 🔥🚀
 ---
-Welcome Adventurer! This is the **worlds comp code repository** for the active V5RC team **1831E** in the "high stakes" season. 
+Welcome Adventurer! This is the **nats comp code repository** for the active V5RC team **1831E** in the "override" season. 
 
 With this project, we are aiming to extend upon the existing LemLib project (Now V4 or stable branch) by @SizzinSeal and its contributors, optimising it for the "high stakes" season. 
 
