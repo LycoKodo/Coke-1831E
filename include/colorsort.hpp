@@ -4,6 +4,8 @@
 
 #include "main.h"
 
+// Colour sorting helpers for the intake (implemented in colorsort.cpp)
+
 void setColorSort();
 
 bool ringInspect();

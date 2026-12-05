@@ -4,6 +4,7 @@
 #include "lemlib/selector.hpp" // For auton selector
 
 // Autonomous routines declarations
+// Each routine returns 0 on success; IDs are mapped to routines in autonomous() in main.cpp
 int auton1ring();
 int blue1();
 int blue2();

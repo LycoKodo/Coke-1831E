@@ -18,6 +18,7 @@ void ColorSortAlg();
 
 
 
+// Flips the alliance between red and blue and shows it on the brain screen
 void setColorSort() {
     static bool pressed = false;
     pressed = !pressed;
@@ -32,6 +33,7 @@ void setColorSort() {
     }
 }
 
+// Returns true if the ring in front of the optical sensor should be kept (not the opposing colour), based on its hue
 bool ringInspect() {
     const float blue_lim_low = 150, blue_lim_high = 250;
     const float red_lim_low = 0, red_lim_high = 50;
@@ -45,6 +47,7 @@ bool ringInspect() {
     return true; // Default: passes for any other color
 }
 
+// Runs the intake for msDelay ms; opposing-colour rings get voltage * penaltyFactor to eject them
 void Intake_SortedMove(int voltage, float msDelay, int penaltyFactor, bool async) {
     // Get the start time
     if (async) {

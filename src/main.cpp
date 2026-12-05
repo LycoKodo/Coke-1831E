@@ -67,6 +67,7 @@
 LV_IMG_DECLARE(image); //TKSRC Logo
 
 // TODO - Temporary
+// Debug helper: prints the currently selected auton ID over serial every 10 ms
 void autonwatcher() {
     while (true) {
         printf("Selected Auton: %i\n", lemlib::selector::auton);
@@ -75,6 +76,7 @@ void autonwatcher() {
 }
 
 
+// Runs once on program start: shows the logo, calibrates the chassis and builds the auton selector
 void initialize() {
     // ------------------------------------------
     // Displaying TKSRC Logo (During calibration)
@@ -145,12 +147,15 @@ void initialize() {
 }
 
 
+// Runs while the robot is disabled by field control (currently unused)
 void disabled() {} // @note -> Potentially for selecting clsrt (dont trust me bro fr)
 
 
+// Runs when connected to field control, before the match starts (currently unused)
 void competition_initialize() {}
 
 
+// Runs the selected autonomous routine: positive IDs = red, negative IDs = blue, 101+ = skills
 void autonomous() {  
     chassis.setPose(0, 0, 0); 
 
@@ -199,6 +204,7 @@ void autonomous() {
 
 }
 
+// Driver control: starts one task per subsystem so they run independently of each other
 void opcontrol() {
     chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
     // intake.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);

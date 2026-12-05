@@ -11,6 +11,7 @@
 #include "robot-config.hpp"
 #include "colorsort.hpp"
 
+// Shared state: selected alliance ('R', 'B' or 'N' for none) and wall stake ("lady") position values
 char alliance = 'N';
 bool allianceConfirmed = false;
 
@@ -18,6 +19,7 @@ double lady_zero;
 double lady_err;
 double lady_pos;
 
+// Prints the chassis pose to serial every 10 ms for as long as the chassis is moving
 void graphOdom() {
     do {
         lemlib::Pose position = chassis.getPose();
@@ -31,6 +33,7 @@ void graphOdom() {
 }
 
 
+// Drives the wall stake mech toward a target rotation-sensor angle, then brakes
 void ladyMoveToSTDPose(float target, float acceptableRange) {
     float error = target - lady_rotation.get_angle();
     while (!(error < error + acceptableRange && error > error - acceptableRange)) {
@@ -44,6 +47,7 @@ void ladyMoveToSTDPose(float target, float acceptableRange) {
     lady.brake();
 }
 
+// Driver control for the wall stake mech: R1/R2 move it, A runs the reset-and-return macro
 void ladyctl() {
     bool spinning = false;
     lady.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
@@ -75,6 +79,7 @@ void ladyctl() {
     }
 }
 
+// Driver control for the intake: L1 spins out, L2 spins in (ring sorting is currently bypassed)
 void intake_control() {
     const double stuck_lim_low = 0.0;
     const double stuck_lim_high = 0.0;
@@ -126,6 +131,7 @@ void intake_control() {
     }
 }
 
+// Toggles the mobile goal clamp each time X is pressed (latch prevents repeat toggles while held)
 void mogo_control() {
     // Start with the opposite default state
     bool toggle = true;
@@ -184,6 +190,7 @@ void mogo_control() {
 //     }
 // }
 
+// Driver control for the drivetrain: left stick Y = throttle, right stick X = turn
 void drivetrain_control() {
     while (true) {
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);

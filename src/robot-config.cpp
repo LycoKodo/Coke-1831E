@@ -17,11 +17,12 @@
 
 
 // CLAWBOT CONFIGS
+// Note: negative port numbers mean the motor is reversed
 
 pros::MotorGroup leftMotors({-19, -10, -1}, pros::MotorGearset::blue); // left motor group - ports 3 (reversed), 4, 5 (reversed)
 pros::MotorGroup rightMotors({7, 8, 9}, pros::MotorGearset::blue); // right motor group - ports 6, 7, 9 (reversed)
 
-// PID settings
+// Drivetrain geometry (used by LemLib for odometry and motion calculations)
 lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
                               &rightMotors, // right motor group
                               12.9, // 11.6 inch track width
@@ -34,6 +35,7 @@ lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
 // Subsystem Configuration
 // ---------------------------------------
 
+// Primary driver controller
 pros::Controller master(pros::E_CONTROLLER_MASTER);
 
 pros::Motor roller(-20, pros::MotorGearset::green);
@@ -56,6 +58,7 @@ pros::adi::DigitalOut mogo_mech (1);
 // ---------------------------------------
 
 pros::MotorGroup lady({-6}); // TODO - Placeholder
+// Position PID for the wall stake mech, driven by the rotation sensor below
 lemlib::PID ladypid(10, 0.4, 50, 0, false);
 pros::Rotation lady_rotation (12);
 lemlib::SmartMotor ladySmart(&lady, &lady_rotation, ladypid);
@@ -75,6 +78,7 @@ lemlib::SmartMotor ladySmart(&lady, &lady_rotation, ladypid);
 // chassis: 12.8 across, 13.5 height
 // traking cneter: 6.4, 6.75 
 
+// No tracking wheels or IMU are configured yet, so every odom sensor is nullptr
 lemlib::OdomSensors sensors(nullptr, // vertical tracking wheel
                             nullptr, // vertical tracking wheel 2, set to nullptr as we don't have a second one
                             nullptr, // &horizontal_tracking_wheel
